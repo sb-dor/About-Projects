@@ -181,7 +181,14 @@
   .card:hover .cover .phone:nth-child(2) { transform: translateY(-4%); }
   .card:hover .cover .phone:nth-child(3) { transform: rotate(9deg) translate(4%, -3%); }
   .cover.plain .phone { padding: 0; border-radius: 12px; background: none; }
-  .cover.plain .phone img { border-radius: 0; aspect-ratio: 166 / 296; }
+  .cover.plain .phone img { border-radius: 0; aspect-ratio: 9 / 16; }
+  .cover.text { display: grid; place-items: center; }
+  .cover.text span {
+    font-family: var(--mono); font-weight: 700; font-size: clamp(34px, 5vw, 46px); letter-spacing: -.04em;
+    color: hsl(var(--h) 45% 45%); padding: 14px 22px; border-radius: 16px;
+    background: color-mix(in srgb, var(--surface) 60%, transparent); box-shadow: 0 18px 40px -18px rgba(0,0,0,.35);
+  }
+  .cover.text span::before { content: "> "; opacity: .45; }
   .cover .window { left: 7%; top: 14%; width: 100%; box-shadow: 0 18px 40px -16px rgba(0,0,0,.5); border-color: transparent; transition: transform .45s cubic-bezier(.2,.7,.2,1); }
   .cover .window::before { height: 16px; background-size: 62% 62%; background-repeat: no-repeat; }
   .cover.wide .phone { left: auto; right: 7%; top: 30%; width: 22%; transform: none; z-index: 1; }
@@ -314,7 +321,7 @@
     <a class="brand" href="#top"><i>A</i>Avaz Shamsidinzoda</a>
     <nav class="nav" aria-label="Sections">
       <a href="#work">Work</a>
-      <a href="#open-source">Open source</a>
+      <a href="#open-source">More</a>
       <a href="#contact">Contact</a>
       <button class="icon-btn" id="theme" type="button" aria-label="Switch colour theme">
         <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
@@ -330,7 +337,7 @@
       <div>
         <span class="eyebrow">Flutter Engineer · AI-assisted development</span>
         <h1>Avaz Shamsidinzoda</h1>
-        <p class="lede">I build <strong>POS and CRM systems, marketplaces and delivery apps</strong> with Flutter — one codebase shipped to Android, iOS, web, Windows, macOS and Linux. For the last four years I was the main developer of the Flutter apps at Avera Inc. Remote, UTC+5.</p>
+        <p class="lede">I build <strong>POS and CRM systems, marketplaces and my own apps</strong> with Flutter — one codebase shipped to Android, iOS, web, Windows, macOS and Linux. From 2022 to 2026 I was the main Flutter developer at Avera Inc. Remote, UTC+5.</p>
         <div class="actions">
           <a class="btn primary" href="#work">See the work
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12l7 7 7-7"/></svg></a>
@@ -370,16 +377,16 @@
     <div class="wrap">
       <div class="head">
         <div>
-          <h2>Open source &amp; more</h2>
-          <p>Packages I maintain and things I share outside client work.</p>
+          <h2>More from me</h2>
+          <p>Packages and things I share outside the projects above.</p>
         </div>
       </div>
       <div class="links">
-        <a class="link" href="https://github.com/sb-dor/frustbite" target="_blank" rel="noopener">
-          <b>Frustbite</b>
+        <a class="link" href="https://github.com/sb-dor/gps_tracker" target="_blank" rel="noopener">
+          <b>gps_tracker</b>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg>
-          <span>Open-source Flutter audio package with a Rust core.</span>
-          <small>github.com/sb-dor/frustbite</small>
+          <span>Public version of the shift GPS tracking module from Avera POS Cloud.</span>
+          <small>github.com/sb-dor/gps_tracker</small>
         </a>
         <a class="link" href="https://pub.dev/packages/certificate_pinning_httpclient_plus" target="_blank" rel="noopener">
           <b>certificate_pinning_httpclient_plus</b>
@@ -465,62 +472,201 @@ const PLAY = 'Google Play', APPSTORE = 'App Store';
 
 const PROJECTS = [
   {
-    id: 'avera-pos-cloud', title: 'Avera POS Cloud', kind: 'released', hue: 168,
+    id: 'cafe-pos', title: 'Cafe POS', kind: 'own', badge: 'In development', hue: 24,
+    tagline: 'An offline system for cafés: kiosk, kitchen display, order board and back office.',
+    stack: ['Flutter', 'Dart server', 'Drift'],
+    platforms: ['Windows', 'macOS', 'Android', 'iOS'],
+    text: [
+      'Cafe POS is a local system for cafés and quick-service restaurants that works without the internet. The venue’s PC runs the database and a Dart server; tablets connect to it over the local Wi-Fi. Guests order on a self-service kiosk and pay at the cashier, the kitchen sees the order on its screen, an order board shows when it is ready, and the owner runs the menu, stock, money and reports from the staff app.',
+      'It is a Dart pub workspace with 4 apps and 6 shared packages (core rules, API contract, API client, design system, licensing, telemetry). Money is stored as integers, and there are about 600 test files. I write the specs, plans and architecture rules, AI agents write code against them, and I review every change. The source code is private.'
+    ],
+    features: [
+      'Staff app for Windows and macOS: sales and payments, stop-list, receipts and returns, cash accounts',
+      'Kiosk, kitchen display and order board on Android and iOS tablets',
+      'Stock: recipes, transfers, production, write-offs, stocktakes, shelf life and labels, food cost, a “need to buy” list',
+      'Suppliers: payments, advances, returns and supplier orders',
+      'Promotions and loyalty: promo codes, discount reasons, customers, bonuses and levels',
+      'Staff: clock in and out by PIN, timesheets, payroll, bonuses and penalties, tips',
+      'Reports: profit, discounts, customers, stock and an “anomalies” report',
+      'Operations: HTTPS with certificate pinning, licences, backups, updates, a Windows service and installer, Sentry'
+    ],
+    links: [],
+    cover: { wide: 'cafe_pos/desktop_home.webp', phone: 'cafe_pos/phone_kiosk_menu.webp' },
+    groups: [
+      ['Staff app · desktop', files('cafe_pos', ['desktop_home.webp', 'desktop_profit.webp']), true],
+      ['Self-service kiosk · tablet', files('cafe_pos', ['tablet_kiosk_start.webp', 'tablet_kiosk_where.webp', 'kiosk_menu.webp', 'tablet_kiosk_dish.webp', 'tablet_kiosk_cart.webp', 'tablet_kiosk_loyalty.webp', 'tablet_kiosk_done.webp']), true],
+      ['Kitchen display and order board · tablet', files('cafe_pos', ['kitchen_display.webp', 'tablet_kitchen_history.webp', 'order_board.webp', 'tablet_board_qr.webp']), true],
+      ['Connecting a tablet to the venue server', files('cafe_pos', ['tablet_pairing.webp', 'tablet_pairing_fingerprint.webp']), true],
+      ['Phone', files('cafe_pos', ['phone_kiosk_start.webp', 'phone_kiosk_menu.webp', 'phone_kiosk_dish.webp', 'phone_kiosk_cart.webp', 'phone_kiosk_done.webp', 'phone_pairing_code.webp'])]
+    ]
+  },
+  {
+    id: 'extracter', title: 'Extracter', subtitle: 'Audio to Text', kind: 'own', badge: 'Open source', hue: 250,
+    tagline: 'Turns audio and video into text on the device, fully offline.',
+    stack: ['Flutter', 'whisper.cpp', 'FFmpeg', 'Drift'],
+    platforms: ['Android', 'iOS', 'macOS'],
+    text: [
+      'Extracter turns audio and video recordings into text right on the device. Lectures, meetings, interviews, podcasts and voice notes are transcribed offline with OpenAI Whisper models (whisper.cpp), and FFmpeg takes the audio track from video files. Nothing is uploaded, there is no account, and the app keeps working in airplane mode once a speech model is downloaded.'
+    ],
+    features: [
+      'Any format: MP3, M4A, WAV, OGG, OPUS, FLAC, AAC, MP4, MOV, MKV, WEBM, AVI and more',
+      'About 100 languages with automatic detection, plus translation into English',
+      'Live results with progress for every file, and a batch queue',
+      'Timestamps for every sentence; export to TXT, SRT or VTT',
+      'Full-text search across all transcripts',
+      'Models from Tiny to Large v3 Turbo: download once, switch any time'
+    ],
+    links: [[PLAY, 'https://play.google.com/store/apps/details?id=com.bdaynabday.extracter'], ['Source on GitHub', 'https://github.com/sb-dor/Extracter']],
+    cover: { plain: true, phones: seq('extracter', 'screenshot_', 3, 'webp', 2) },
+    groups: [
+      ['Android', seq('extracter', 'screenshot_', 5, 'webp', 2)],
+      ['Tablet', seq('extracter', 'tablet_', 5, 'webp', 2), true]
+    ]
+  },
+  {
+    id: 'fagent', title: 'FAgent', subtitle: 'Flutter Code Agent', kind: 'own', badge: 'Open source', hue: 200,
+    tagline: 'A desktop workspace for Flutter development with AI coding agents.',
+    stack: ['Flutter', 'ACP', 'MCP', 'Drift'],
+    platforms: ['macOS'],
+    text: [
+      'FAgent is an open-source desktop workspace for Flutter development with AI coding agents. It does not ship its own AI: it drives Claude Code, Codex or Gemini CLI over the Agent Client Protocol and gives them what a Flutter project needs — the running app, the Dart tooling and built-in Flutter rules. Chat with the agent, run the app with hot reload, point at a widget and read or edit the code, all in one window.'
+    ],
+    features: [
+      'Chat: text, thinking, tool calls, the plan and changed files arrive live, with every change shown as a diff',
+      'Run the app: devices, build modes, hot reload and restart, logs; send an error to the agent in one click',
+      'Widget picker: click a widget in the running app and the chat gets its name, file, line and a screenshot',
+      'Code view with a Dart language server: completion, diagnostics, go to definition, format on save',
+      '17 built-in Flutter rules written into each project so agents build features the same way every time',
+      'A new project wizard, the app’s own MCP server and the Dart MCP server in every session',
+      '160+ automated tests'
+    ],
+    links: [['Source on GitHub', 'https://github.com/sb-dor/FAgent']],
+    cover: { wide: 'https://raw.githubusercontent.com/sb-dor/FAgent/main/docs/images/chat.png' },
+    groups: [['macOS', ['chat', 'run', 'code', 'rules', 'new-project'].map(n => `https://raw.githubusercontent.com/sb-dor/FAgent/main/docs/images/${n}.png`), true]]
+  },
+  {
+    id: 'frustbite', title: 'Frustbite', subtitle: 'Audio for Dart & Flutter', kind: 'own', badge: 'Open source', hue: 12,
+    tagline: 'Audio decoding, tags and waveforms from pure Dart, on a Rust core.',
+    stack: ['Dart', 'Flutter', 'Rust', 'WebAssembly'],
+    platforms: ['Android', 'iOS', 'macOS', 'Linux', 'Windows', 'Web'],
+    text: [
+      'Frustbite reads audio from pure Dart: stream info, tags, cover art, waveforms and PCM. A Rust core does the decoding and is reached through FFI on Android, iOS, macOS, Linux and Windows, and through WebAssembly on the web. No FFmpeg and no C codecs.',
+      'Built with AI coding agents to my specs and rules; I review every change. The repository structure and release flow are adapted from PlugFox’s pixer (MIT).'
+    ],
+    features: [
+      'Decodes MP3, AAC-LC (M4A, ADTS), ALAC, FLAC, Vorbis, Opus and WAV',
+      'Peak or RMS waveforms with bounded memory, even for hour-long files',
+      'Tags and embedded cover art',
+      'waveformAsync and decodeAsync run on a background isolate',
+      'On a 180 s stereo file: WAV decoding 9× faster than the pure-Dart wav package, MP3 decoding 83× faster than a pure-Dart decoder',
+      'CI, a documentation site and a minimal Flutter showcase'
+    ],
+    links: [['Source on GitHub', 'https://github.com/sb-dor/frustbite'], ['Documentation', 'https://sb-dor.github.io/frustbite/']],
+    cover: { text: 'frustbite' },
+    groups: [
+      ['Showcase · iOS', ['https://raw.githubusercontent.com/sb-dor/frustbite/main/docs/images/showcase-ios.png']],
+      ['Benchmark', ['https://raw.githubusercontent.com/sb-dor/frustbite/main/packages/benchmark/chart.png'], true]
+    ]
+  },
+  {
+    id: 'packly', title: 'Packly', subtitle: 'Travel Packing List', kind: 'own', badge: 'Released', hue: 190,
+    tagline: 'Packing lists that build themselves from one photo of your things.',
+    stack: ['Flutter', 'Gemini', 'Offline sync'],
+    platforms: ['Android'],
+    text: [
+      'Packly keeps every packing list in one place, organised and synced across devices. Its newest feature is an AI photo scan: lay your things out, take one photo, and the app recognises the items, sorts them into categories and builds the packing list. You choose what gets added.'
+    ],
+    features: [
+      'A list for every trip with a destination and dates; active and archived trips kept apart',
+      'Templates: save any trip or start from a ready-made one (weekend, beach, business, winter)',
+      'Categories with emoji, quantities and drag-to-reorder',
+      'Import a list pasted from notes or a chat, with a preview',
+      'Packing progress down to the percentage; share, print or save as PDF',
+      'Sign in with Google or email; lists sync across devices and work offline',
+      'Light and dark themes'
+    ],
+    links: [[PLAY, 'https://play.google.com/store/apps/details?id=com.bdaynabday.packly']],
+    cover: { plain: true, phones: seq('packly', 'screenshot_', 3, 'webp', 2) },
+    groups: [['Android', seq('packly', 'screenshot_', 6, 'webp', 2)]]
+  },
+  {
+    id: 'pregnancy-tracker', title: 'Pregnancy Tracker', kind: 'own', badge: 'Released', hue: 335,
+    tagline: 'Pregnancy week by week, private and fully offline.',
+    stack: ['Flutter', 'Offline'],
+    platforms: ['Android'],
+    text: [
+      'Pregnancy Tracker walks with the user through pregnancy one week at a time: how the baby is developing, changes in the body, and practical tips. Medical content follows WHO, NHS, ACOG, CDC and Ministry of Health sources. Everything stays on the phone: no account, no ads, no tracking.'
+    ],
+    features: [
+      'Week by week: baby development and size, body changes and tips',
+      'Tools: contraction timer, movement counting, symptoms, weight, notes, appointments and a hospital bag checklist',
+      'Reminders for appointments and weekly updates',
+      'Warning signs on every week that mean the user should contact the care team',
+      'Data stays on the device and can be exported at any time',
+      'Available in English and Russian'
+    ],
+    links: [[PLAY, 'https://play.google.com/store/apps/details?id=com.bdaynabday.pregnancy']],
+    cover: { plain: true, phones: seq('pregnancy_tracker', 'screenshot_', 3, 'webp', 2) },
+    groups: [['Android', seq('pregnancy_tracker', 'screenshot_', 5, 'webp', 2)]]
+  },
+  {
+    id: 'avera-pos-cloud', title: 'Avera POS Cloud', kind: 'avera', badge: 'Released', hue: 168,
     tagline: 'Sales, inventory and reporting for shops — on every device a business owns.',
     stack: ['Flutter', 'Nuxt', 'TypeScript'],
     platforms: ['Web', 'Windows', 'macOS', 'Android', 'iOS'],
     text: [
       'Avera POS Cloud is the replacement for Avera POS Mobile. It gives businesses full control over their sales, inventory and reporting from any device, so store owners and staff can work behind a desktop, on a tablet or on the move.',
-      'The web experience is a separate app built with Nuxt and TypeScript, giving businesses a dedicated, fast interface in the browser.'
+      'I built the Flutter app: about 400 feature modules covering sales, stock and supply, cash desks, profit and cash-flow reports, HR (KPI, payroll), production, approvals and an audit log. It works offline with Drift and syncs each entity separately, prints receipts over Bluetooth and TCP (ESC/POS), and ships as two white-label builds. The web experience is a separate app built with Nuxt and TypeScript.',
+      'GPS tracking for field staff on Android: during a shift the app tracks location in the background through a foreground service, drops inaccurate points, keeps them in an offline queue and uploads them in batches, and notifies the employee when they approach a customer’s address. Managers see shifts and visited city zones.'
     ],
-    links: [[PLAY, 'https://play.google.com/store/apps/details?id=tj.avera.web'], [APPSTORE, 'https://apps.apple.com/tj/app/avera-pos-cloud/id6757835809']],
+    links: [[PLAY, 'https://play.google.com/store/apps/details?id=tj.avera.web'], [APPSTORE, 'https://apps.apple.com/tj/app/avera-pos-cloud/id6757835809'], ['Public GPS module', 'https://github.com/sb-dor/gps_tracker']],
     cover: { wide: 'avera_pos_cloud/desktop/macos/macos_1.png', phone: 'avera_pos_cloud/mobile/ios/ios_1.png' },
     groups: [
-      ['Web', seq('avera_pos_cloud/web', 'web_', 3, 'png')],
-      ['Windows', seq('avera_pos_cloud/desktop/windows', 'windows_', 3, 'png')],
-      ['macOS', seq('avera_pos_cloud/desktop/macos', 'macos_', 3, 'png')],
+      ['Web', seq('avera_pos_cloud/web', 'web_', 3, 'png'), true],
+      ['Windows', seq('avera_pos_cloud/desktop/windows', 'windows_', 3, 'png'), true],
+      ['macOS', seq('avera_pos_cloud/desktop/macos', 'macos_', 3, 'png'), true],
       ['Android', seq('avera_pos_cloud/mobile/android', 'android_', 3, 'png')],
       ['iOS', seq('avera_pos_cloud/mobile/ios', 'ios_', 3, 'png')]
     ]
   },
   {
-    id: 'avera-construction', title: 'Avera Сохтмон', subtitle: 'Avera Construction', kind: 'released', hue: 28,
+    id: 'avera-construction', title: 'Avera Сохтмон', subtitle: 'Avera Construction', kind: 'avera', badge: 'Released', hue: 28,
     tagline: 'A CRM for construction companies, from planning to handover.',
     stack: ['Flutter'],
     platforms: ['Web', 'Windows', 'macOS', 'Linux', 'Android', 'iOS'],
     text: [
       'Avera Сохтмон is a CRM built specifically for construction businesses. It covers project tracking with budgets and completion progress, blueprints and unit types, buildings and construction stages, clients and a sales pipeline, contracts and document templates, and a full cash desk for payments, transfers and withdrawals.',
-      'It runs on six platforms from one codebase, so a company can manage its work from any device.'
+      'It runs on six platforms from one codebase and has 120 feature modules, 65 of them with separate desktop and mobile layouts, contract and instalment-schedule PDFs, and five roles with 147 permissions. The web version runs on Firebase Hosting, and Windows gets its own installer.'
     ],
-    links: [[PLAY, 'https://play.google.com/store/apps/details?id=tj.avera.sokhtmon']],
+    links: [[PLAY, 'https://play.google.com/store/apps/details?id=tj.avera.sokhtmon'], ['Web version', 'https://avera-construction.web.app']],
     cover: { wide: 'avera_construction/desktop/macos/macos_1.png', phone: 'avera_construction/mobile/ios/ios_1.png' },
     groups: [
-      ['Web', seq('avera_construction/web', 'web_', 2, 'png')],
-      ['Windows', seq('avera_construction/desktop/windows', 'windows_', 2, 'png')],
-      ['macOS', seq('avera_construction/desktop/macos', 'macos_', 2, 'png')],
-      ['Linux', seq('avera_construction/desktop/linux', 'linux_', 2, 'png')],
+      ['Web', seq('avera_construction/web', 'web_', 2, 'png'), true],
+      ['Windows', seq('avera_construction/desktop/windows', 'windows_', 2, 'png'), true],
+      ['macOS', seq('avera_construction/desktop/macos', 'macos_', 2, 'png'), true],
+      ['Linux', seq('avera_construction/desktop/linux', 'linux_', 2, 'png'), true],
       ['Android', seq('avera_construction/mobile/android', 'android_', 2, 'png')],
       ['iOS', seq('avera_construction/mobile/ios', 'ios_', 3, 'png')]
     ]
   },
   {
-    id: 'avera-hotel', title: 'Avera Hotel CRM', kind: 'released', hue: 222,
+    id: 'avera-hotel', title: 'Avera Hotel CRM', kind: 'avera', badge: 'Released', hue: 222,
     tagline: 'A complete hotel reception terminal on a phone or tablet.',
     stack: ['Flutter'],
     platforms: ['Android', 'Tablet'],
     text: [
       'Avera Hotel CRM turns a phone or tablet into a reception terminal for independent hotels and small chains. It connects directly to the hotel’s Avera server, keeping reservations, check-ins, payments and room availability in sync with the front desk in real time.',
-      'Staff can manage the full guest stay, scan passports and visas with OCR, use visual room and rate calendars, receive bookings through the Beds24 Channel Manager, run cash desk shifts and multicurrency payments, and monitor daily operations from anywhere. Role-based access and multi-property support keep every hotel’s data separate.'
+      'Staff can manage the full guest stay, scan passports and visas with OCR, use visual room and rate calendars, run cash desk shifts and multicurrency payments, print documents from editable templates, and monitor daily operations from anywhere. Role-based access and multi-property support keep every hotel’s data separate. The app has 101 feature modules and 218 test files.'
     ],
     links: [[PLAY, 'https://play.google.com/store/apps/details?id=tj.avera.hotel']],
     cover: { plain: true, phones: seq('avera_hotel', 'screenshot_', 3, 'webp', 2) },
     groups: [
       ['Android', seq('avera_hotel', 'screenshot_', 6, 'webp', 2)],
-      ['Tablet', seq('avera_hotel', 'screenshot_', 12, 'webp', 2).slice(6)]
+      ['Tablet', seq('avera_hotel', 'screenshot_', 12, 'webp', 2).slice(6), true]
     ]
   },
   {
-    id: 'avera-pos-reports', title: 'Avera POS Reports', kind: 'released', hue: 150,
+    id: 'avera-pos-reports', title: 'Avera POS Reports', kind: 'avera', badge: 'Released', hue: 150,
     tagline: 'Offline-first business reports for owners and managers.',
     stack: ['Flutter'],
     platforms: ['Android', 'Tablet'],
@@ -532,11 +678,26 @@ const PROJECTS = [
     cover: { plain: true, phones: seq('avera_pos_reports', 'screenshot_', 3, 'webp', 2) },
     groups: [
       ['Android', seq('avera_pos_reports', 'screenshot_', 8, 'webp', 2)],
-      ['Tablet', seq('avera_pos_reports', 'tablet_', 8, 'webp', 2)]
+      ['Tablet', seq('avera_pos_reports', 'tablet_', 8, 'webp', 2), true]
     ]
   },
   {
-    id: 'tajmix', title: 'TajMix', kind: 'released', hue: 205,
+    id: 'doru24', title: 'Doru24', kind: 'avera', badge: 'In development', hue: 135,
+    tagline: 'A pharmacy marketplace made of two Flutter apps.',
+    stack: ['Flutter'],
+    platforms: ['Android', 'iOS'],
+    text: ['Doru24 is a pharmacy marketplace made of two Flutter apps, one for customers and one for pharmacy staff.'],
+    features: [
+      'Customer app: browse medicines and compare prices across pharmacies without an account, then sign in to order, upload prescription photos, pick a delivery address, track orders and leave reviews',
+      'Pharmacy staff app: an order queue with barcode-scan picking and courier assignment, prescription checks, stock with expiry-date batches, product requests and a daily dashboard',
+      'Employee, manager and owner roles; Russian, English and Tajik'
+    ],
+    links: [],
+    cover: { text: 'Doru24' },
+    groups: []
+  },
+  {
+    id: 'tajmix', title: 'TajMix', kind: 'avera', badge: 'Released', hue: 205,
     tagline: 'A car marketplace with comparisons and fair price evaluation.',
     stack: ['Flutter', 'Laravel'],
     platforms: ['Android', 'iOS'],
@@ -548,7 +709,7 @@ const PROJECTS = [
     groups: [['iOS', sim('drom.tj', '2025-03-23', ['09.41.13', '09.41.46', '09.42.24', '09.42.35', '09.44.22', '09.44.37', '09.44.57', '09.45.08', '09.45.32', '09.45.53', '09.46.22', '09.46.27', '10.13.30', '09.49.15', '09.49.46', '09.49.56', '09.50.31', '09.50.49'])]]
   },
   {
-    id: 'pizzahouse', title: 'PizzaHouse.tj', kind: 'released', hue: 8,
+    id: 'pizzahouse', title: 'PizzaHouse.tj', kind: 'avera', badge: 'Released', hue: 8,
     tagline: 'Pizza ordering and delivery with a full menu in your pocket.',
     stack: ['Flutter', 'Laravel'],
     platforms: ['Android', 'iOS'],
@@ -559,19 +720,25 @@ const PROJECTS = [
     groups: [['Android', files('pizza_house', ['05-50-46-144', '05-51-00-096', '05-51-10-929', '05-51-20-893', '05-51-36-786', '05-51-39-672', '05-51-55-260', '05-52-26-656', '05-52-33-558'].map(t => `Screenshot_2024-04-30-${t}_tj.avera.pizzahouse.jpg`))]]
   },
   {
-    id: 'avera-pos-mobile', title: 'Avera POS Mobile', kind: 'released', hue: 262,
+    id: 'avera-pos-mobile', title: 'Avera POS Mobile', kind: 'avera', badge: 'Released', hue: 262,
     tagline: 'A mobile point of sale for stores and warehouses.',
     stack: ['Flutter', 'Laravel'],
     platforms: ['Android', 'iOS'],
     text: [
-      'Avera Mobile POS is built for businesses of every size, from small boutiques to retail chains. It covers store and warehouse operations in one app, and includes an admin application written in Laravel. Avera POS Cloud later replaced it.'
+      'Avera Mobile POS is built for businesses of every size, from small boutiques to retail chains, and covers store and warehouse operations in one app.',
+      'This was my first project at Avera: I started it as an intern in 2022 and kept developing it until Avera POS Cloud replaced it.'
     ],
-    features: ['Sales management', 'Inventory control', 'Reporting', 'Multi-store support'],
+    features: [
+      'Client app (Flutter, Android and iOS): sales and returns, supplier invoices and payments, warehouse transfers, stocktakes, price changes, discounts, a cash desk with currency conversion, and reports with charts',
+      'Works offline with SQLite, scans barcodes, prints receipts on Bluetooth ESC/POS printers and creates PDF invoices',
+      'Backend (Laravel): a REST API with 239 routes and support for several stores',
+      'Admin app (Flutter) and its Laravel backend, used by Avera staff to manage client stores, servers, tariffs and payments'
+    ],
     links: [[PLAY, 'https://play.google.com/store/apps/details?id=tj.avera.posmobile'], [APPSTORE, 'https://apps.apple.com/tj/app/avera-pos/id6494738399']],
     groups: [['Android', files('avera_pos_mobile', ['Screenshot_2024-04-30-05-22-08-673_tj.avera.posmobile.jpg', 'photo_2024-04-30_05-44-07.jpg', 'photo_2024-04-30_05-44-03.jpg', 'Screenshot_2024-04-30-05-22-34-571_tj.avera.posmobile.jpg', 'Screenshot_2024-04-30-05-22-40-001_tj.avera.posmobile.jpg', 'Screenshot_2024-04-30-05-22-48-553_tj.avera.posmobile.jpg', 'Screenshot_2024-04-30-05-23-51-749_tj.avera.posmobile.jpg', 'Screenshot_2024-04-30-05-23-57-118_tj.avera.posmobile.jpg'])]]
   },
   {
-    id: 'zudras', title: 'Zudras', kind: 'released', badge: 'Contributor', hue: 96,
+    id: 'zudras', title: 'Zudras', kind: 'avera', badge: 'Contributor', hue: 96,
     tagline: 'Grocery ordering with scheduled delivery and promotions.',
     stack: ['Flutter'],
     platforms: ['Android', 'iOS'],
@@ -593,7 +760,7 @@ const PROJECTS = [
     groups: [['iOS', sim('komnata', '2025-11-30', ['12.25.51', '12.25.56', '12.19.12', '12.19.31', '12.20.15', '12.26.07', '12.27.30', '12.27.41'])]]
   },
   {
-    id: 'ftube', title: 'FTube', kind: 'lab', badge: 'Personal project', hue: 350,
+    id: 'ftube', title: 'FTube', kind: 'own', badge: 'Personal project', hue: 350,
     tagline: 'Watch videos, download them and extract the audio.',
     stack: ['Flutter'],
     platforms: ['Android'],
@@ -631,19 +798,27 @@ const PROJECTS = [
 /* ---------- helpers ---------- */
 const $ = (s, r = document) => r.querySelector(s);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-const full = p => encodeURI('assets/' + p);
-const thumb = p => /\.webp$/.test(p) ? full(p) : encodeURI('thumbs/' + p.replace(/\.\w+$/, '.jpg'));
-const WIDE = new Set(['Web', 'Windows', 'macOS', 'Linux', 'Tablet']);
-const STATUS = { released: 'Released' };
+const remote = p => /^https?:/.test(p);
+const RAW = /^(avera_hotel|avera_pos_reports|cafe_pos)\//;   // already small enough to use as thumbnails
+const full = p => remote(p) ? p : encodeURI('assets/' + p);
+const thumb = p => {
+  if (RAW.test(p)) return full(p);
+  // screenshots hosted in my other repositories have local thumbnails under thumbs/_remote/<repo>/
+  const m = remote(p) && p.match(/sb-dor\/([\w-]+)\/.*\/([\w-]+)\.png$/);
+  if (m) return `thumbs/_remote/${m[1].toLowerCase()}/${m[2]}.jpg`;
+  return encodeURI('thumbs/' + p.replace(/\.\w+$/, '.jpg'));
+};
+const STATUS = {};
 const arrow = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg>';
 
 /* ---------- cards ---------- */
 function coverHTML(p) {
   const c = p.cover || {};
+  if (c.text) return `<div class="cover text" style="--h:${p.hue}"><span>${esc(c.text)}</span></div>`;
   if (c.wide) {
     return `<div class="cover wide" style="--h:${p.hue}">
       <div class="window"><img src="${thumb(c.wide)}" alt="" loading="lazy"></div>
-      <div class="phone"><img src="${thumb(c.phone)}" alt="" loading="lazy"></div></div>`;
+      ${c.phone ? `<div class="phone"><img src="${thumb(c.phone)}" alt="" loading="lazy"></div>` : ''}</div>`;
   }
   const phones = c.phones || p.groups[0][1].slice(0, 3);
   return `<div class="cover${c.plain ? ' plain' : ''}" style="--h:${p.hue}">${phones.map(s =>
@@ -674,8 +849,9 @@ $('#year').textContent = new Date().getFullYear();
 /* ---------- filters ---------- */
 const FILTERS = [
   ['all', 'All', () => true],
-  ['released', 'Released', p => p.kind === 'released'],
-  ['lab', 'Prototypes & personal', p => p.kind === 'lab']
+  ['own', 'Own products', p => p.kind === 'own'],
+  ['avera', 'Avera Inc.', p => p.kind === 'avera'],
+  ['lab', 'Prototypes', p => p.kind === 'lab']
 ];
 const filters = $('#filters');
 filters.innerHTML = FILTERS.map(([key, label, fn], i) =>
@@ -694,8 +870,7 @@ let shots = [];   // flat list of {src, label} for the open project
 function openProject(id, push = true) {
   const p = PROJECTS.find(x => x.id === id); if (!p) return;
   shots = [];
-  const groups = p.groups.map(([name, list]) => {
-    const land = WIDE.has(name);
+  const groups = p.groups.map(([name, list, land]) => {
     const items = list.map((src, i) => {
       const n = shots.push({ src, label: `${p.title} — ${name} ${i + 1} of ${list.length}` }) - 1;
       return `<button class="shot" type="button" data-shot="${n}" aria-label="Open ${esc(name)} screenshot ${i + 1}">
@@ -718,7 +893,7 @@ function openProject(id, push = true) {
       ${p.links.length ? `<div class="actions">${p.links.map(([label, url], i) =>
         `<a class="btn sm${i === 0 ? ' primary' : ''}" href="${esc(url)}" target="_blank" rel="noopener">${esc(label)}${arrow}</a>`).join('')}</div>` : ''}
     </div>
-    <div class="shots">${groups}</div>`;
+    ${groups ? `<div class="shots">${groups}</div>` : ''}`;
   if (!sheet.open) sheet.showModal();
   sheetBody.scrollTop = 0;
   if (push && location.hash !== '#' + id) history.pushState(null, '', '#' + id);
