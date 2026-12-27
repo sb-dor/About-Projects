@@ -1,0 +1,793 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Avaz Shamsidinzoda — Flutter Engineer</title>
+<meta name="description" content="Portfolio of Avaz Shamsidinzoda, Flutter engineer: POS and CRM systems, marketplaces and delivery apps for Android, iOS, web and desktop.">
+<meta property="og:title" content="Avaz Shamsidinzoda — Flutter Engineer">
+<meta property="og:description" content="POS and CRM systems, marketplaces and delivery apps built with Flutter for Android, iOS, web and desktop.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://sb-dor.github.io/About-Projects/thumbs/avera_pos_cloud/desktop/macos/macos_1.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f766e'/%3E%3Ctext x='32' y='43' font-family='system-ui,sans-serif' font-size='30' font-weight='700' text-anchor='middle' fill='white'%3EA%3C/text%3E%3C/svg%3E">
+<script>
+  // Apply a saved theme before first paint.
+  try { var t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+</script>
+<style>
+  :root {
+    color-scheme: light;
+    --bg: #f6f5f1;
+    --surface: #ffffff;
+    --surface-2: #efede6;
+    --ink: #14181a;
+    --muted: #5b656a;
+    --line: #e2dfd6;
+    --accent: #0f766e;
+    --accent-ink: #ffffff;
+    --accent-soft: #d9efeb;
+    --cover-l1: 93%; --cover-l2: 84%; --cover-s: 55%;
+    --frame: #101415;
+    --shadow: 0 1px 2px rgba(20,24,26,.05), 0 12px 32px -12px rgba(20,24,26,.18);
+    --shadow-lift: 0 2px 4px rgba(20,24,26,.06), 0 28px 56px -20px rgba(20,24,26,.32);
+    --radius: 20px;
+    --font: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      color-scheme: dark;
+      --bg: #0c1012; --surface: #141a1d; --surface-2: #1a2226; --ink: #e9eeee; --muted: #93a0a5;
+      --line: #232d31; --accent: #3fc1b0; --accent-ink: #06211d; --accent-soft: #12302c;
+      --cover-l1: 20%; --cover-l2: 12%; --cover-s: 38%; --frame: #05080a;
+      --shadow: 0 1px 2px rgba(0,0,0,.3), 0 12px 32px -12px rgba(0,0,0,.6);
+      --shadow-lift: 0 2px 4px rgba(0,0,0,.3), 0 28px 56px -20px rgba(0,0,0,.8);
+    }
+  }
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --bg: #0c1012; --surface: #141a1d; --surface-2: #1a2226; --ink: #e9eeee; --muted: #93a0a5;
+    --line: #232d31; --accent: #3fc1b0; --accent-ink: #06211d; --accent-soft: #12302c;
+    --cover-l1: 20%; --cover-l2: 12%; --cover-s: 38%; --frame: #05080a;
+    --shadow: 0 1px 2px rgba(0,0,0,.3), 0 12px 32px -12px rgba(0,0,0,.6);
+    --shadow-lift: 0 2px 4px rgba(0,0,0,.3), 0 28px 56px -20px rgba(0,0,0,.8);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font: 16px/1.6 var(--font); -webkit-font-smoothing: antialiased;
+  }
+  img { display: block; max-width: 100%; }
+  a { color: inherit; }
+  button { font: inherit; color: inherit; cursor: pointer; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+  .wrap { width: min(1180px, 100% - 40px); margin-inline: auto; }
+
+  /* ---------- Top bar ---------- */
+  .top {
+    position: sticky; top: 0; z-index: 20;
+    background: color-mix(in srgb, var(--bg) 82%, transparent);
+    backdrop-filter: saturate(1.4) blur(14px); -webkit-backdrop-filter: saturate(1.4) blur(14px);
+    border-bottom: 1px solid color-mix(in srgb, var(--line) 70%, transparent);
+  }
+  .top .wrap { display: flex; align-items: center; gap: 24px; height: 60px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 650; text-decoration: none; letter-spacing: -.01em; }
+  .brand i {
+    width: 30px; height: 30px; border-radius: 9px; background: var(--accent); color: var(--accent-ink);
+    display: grid; place-items: center; font-style: normal; font-weight: 700; font-size: 15px;
+  }
+  .nav { margin-left: auto; display: flex; align-items: center; gap: 4px; }
+  .nav a { text-decoration: none; color: var(--muted); padding: 8px 12px; border-radius: 10px; font-size: 14.5px; }
+  .nav a:hover { color: var(--ink); background: var(--surface-2); }
+  .icon-btn {
+    width: 38px; height: 38px; display: grid; place-items: center; border-radius: 10px;
+    border: 1px solid var(--line); background: var(--surface); margin-left: 6px;
+  }
+  .icon-btn:hover { border-color: var(--muted); }
+  .icon-btn svg { width: 18px; height: 18px; }
+  .sun { display: none; }
+  :root[data-theme="dark"] .sun { display: block; } :root[data-theme="dark"] .moon { display: none; }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) .sun { display: block; }
+    :root:not([data-theme="light"]) .moon { display: none; }
+  }
+
+  /* ---------- Hero ---------- */
+  .hero { padding: 72px 0 40px; overflow: hidden; }
+  .hero .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 56px; align-items: center; }
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; letter-spacing: .04em;
+    text-transform: uppercase; color: var(--accent);
+  }
+  .eyebrow::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 4px var(--accent-soft); }
+  h1 {
+    font-size: clamp(40px, 6.2vw, 72px); line-height: 1.02; letter-spacing: -.035em; font-weight: 700;
+    margin: 18px 0 20px; text-wrap: balance;
+  }
+  .lede { font-size: clamp(17px, 1.5vw, 19px); color: var(--muted); max-width: 54ch; margin: 0 0 28px; text-wrap: pretty; }
+  .lede strong { color: var(--ink); font-weight: 600; }
+  .actions { display: flex; flex-wrap: wrap; gap: 10px; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 9px; height: 46px; padding: 0 18px; border-radius: 13px;
+    border: 1px solid var(--line); background: var(--surface); text-decoration: none; font-weight: 600; font-size: 15px;
+    transition: transform .15s, border-color .15s, background .15s;
+  }
+  .btn:hover { transform: translateY(-1px); border-color: var(--muted); }
+  .btn.primary { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+  .btn.sm { height: 40px; padding: 0 14px; font-size: 14px; border-radius: 11px; }
+  .btn svg { width: 18px; height: 18px; flex: none; }
+
+  .stats { display: grid; grid-template-columns: repeat(4, auto); gap: 8px 36px; margin: 44px 0 0; padding: 0; justify-content: start; }
+  .stats div { display: flex; flex-direction: column-reverse; }
+  .stats dd { margin: 0; font-size: 28px; font-weight: 700; letter-spacing: -.03em; line-height: 1.1; }
+  .stats dt { color: var(--muted); font-size: 13px; margin-top: 4px; }
+
+  .stage { position: relative; aspect-ratio: 16 / 12; }
+  .stage::before {
+    content: ""; position: absolute; inset: 4% -30% -6% 6%; border-radius: 40px;
+    background: radial-gradient(120% 120% at 20% 10%, var(--accent-soft), transparent 62%), var(--surface-2);
+  }
+  .window {
+    position: absolute; left: 0; top: 12%; width: 118%; border-radius: 14px; overflow: hidden;
+    background: var(--frame); box-shadow: var(--shadow-lift); border: 1px solid var(--line);
+  }
+  .window::before {
+    content: ""; display: block; height: 26px;
+    background:
+      radial-gradient(circle at 16px 13px, #ff5f57 4.5px, transparent 5px),
+      radial-gradient(circle at 32px 13px, #febc2e 4.5px, transparent 5px),
+      radial-gradient(circle at 48px 13px, #28c840 4.5px, transparent 5px), var(--frame);
+  }
+  .window img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; object-position: top left; }
+  .phone {
+    border-radius: 13% / 6.2%; padding: 3.2%; background: var(--frame);
+    box-shadow: var(--shadow-lift); overflow: hidden;
+  }
+  .phone img { width: 100%; height: auto; border-radius: 10.5% / 4.9%; aspect-ratio: 9 / 19.5; object-fit: cover; object-position: top; background: var(--surface-2); }
+  .stage .phone { position: absolute; left: -4%; bottom: -4%; width: 27%; }
+
+  /* ---------- Sections ---------- */
+  section { padding: 56px 0; }
+  .head { display: flex; flex-wrap: wrap; align-items: end; gap: 16px 32px; margin-bottom: 28px; }
+  h2 { font-size: clamp(26px, 3vw, 36px); letter-spacing: -.03em; line-height: 1.1; margin: 0; }
+  .head p { margin: 6px 0 0; color: var(--muted); max-width: 60ch; }
+  .filters { margin-left: auto; display: flex; gap: 6px; padding: 4px; background: var(--surface-2); border-radius: 13px; }
+  .filters button {
+    border: 0; background: transparent; padding: 7px 14px; border-radius: 10px; font-size: 14px; font-weight: 550; color: var(--muted); white-space: nowrap;
+  }
+  .filters button[aria-pressed="true"] { background: var(--surface); color: var(--ink); box-shadow: 0 1px 2px rgba(0,0,0,.12); }
+  .filters sup { font-size: 11px; opacity: .6; margin-left: 3px; vertical-align: 1px; }
+
+  /* ---------- Project cards ---------- */
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(340px, 100%), 1fr)); gap: 22px; }
+  .card {
+    position: relative; display: flex; flex-direction: column; background: var(--surface); border: 1px solid var(--line);
+    border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow);
+    transition: transform .25s cubic-bezier(.2,.7,.2,1), box-shadow .25s, border-color .25s;
+  }
+  .card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lift); border-color: color-mix(in srgb, var(--muted) 45%, var(--line)); }
+  .card[hidden] { display: none; }
+  .cover {
+    position: relative; aspect-ratio: 16 / 10.5; overflow: hidden;
+    background: linear-gradient(140deg, hsl(var(--h) var(--cover-s) var(--cover-l1)), hsl(calc(var(--h) + 35) var(--cover-s) var(--cover-l2)));
+  }
+  .cover .phone { position: absolute; width: 29%; top: 13%; box-shadow: 0 18px 36px -14px rgba(0,0,0,.45); transition: transform .45s cubic-bezier(.2,.7,.2,1); }
+  .cover .phone:nth-child(1) { left: 8%; top: 24%; transform: rotate(-7deg); }
+  .cover .phone:nth-child(2) { left: 35.5%; z-index: 1; }
+  .cover .phone:nth-child(3) { right: 8%; top: 24%; transform: rotate(7deg); }
+  .card:hover .cover .phone:nth-child(1) { transform: rotate(-9deg) translate(-4%, -3%); }
+  .card:hover .cover .phone:nth-child(2) { transform: translateY(-4%); }
+  .card:hover .cover .phone:nth-child(3) { transform: rotate(9deg) translate(4%, -3%); }
+  .cover.plain .phone { padding: 0; border-radius: 12px; background: none; }
+  .cover.plain .phone img { border-radius: 0; aspect-ratio: 166 / 296; }
+  .cover .window { left: 7%; top: 14%; width: 100%; box-shadow: 0 18px 40px -16px rgba(0,0,0,.5); border-color: transparent; transition: transform .45s cubic-bezier(.2,.7,.2,1); }
+  .cover .window::before { height: 16px; background-size: 62% 62%; background-repeat: no-repeat; }
+  .cover.wide .phone { left: auto; right: 7%; top: 30%; width: 22%; transform: none; z-index: 1; }
+  .card:hover .cover.wide .phone { transform: translateY(-5%); }
+  .card:hover .cover .window { transform: translate(-1.5%, -2%); }
+
+  .body { padding: 20px 22px 22px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+  .card h3 { margin: 0; font-size: 20px; letter-spacing: -.02em; line-height: 1.25; }
+  .card h3 button { all: unset; cursor: pointer; }
+  .card h3 button::after { content: ""; position: absolute; inset: 0; }
+  .card h3 button:focus-visible::after { outline: 2px solid var(--accent); outline-offset: -3px; border-radius: var(--radius); }
+  .tagline { margin: 0; color: var(--muted); font-size: 15px; line-height: 1.5; }
+  .meta { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; padding-top: 8px; }
+  .chip {
+    font-size: 12px; font-weight: 550; padding: 3px 9px; border-radius: 999px; background: var(--surface-2); color: var(--muted); white-space: nowrap;
+  }
+  .chip.stack { background: var(--accent-soft); color: var(--accent); }
+  .status {
+    position: absolute; z-index: 2; top: 12px; left: 12px; font-size: 11.5px; font-weight: 650; letter-spacing: .03em; text-transform: uppercase;
+    padding: 4px 9px; border-radius: 999px; background: color-mix(in srgb, var(--surface) 88%, transparent); color: var(--ink);
+    backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+  }
+
+  /* ---------- Open source ---------- */
+  .links { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: 16px; }
+  .link {
+    display: grid; grid-template-columns: 1fr auto; gap: 4px 16px; padding: 20px 22px; text-decoration: none;
+    background: var(--surface); border: 1px solid var(--line); border-radius: 18px; transition: border-color .2s, transform .2s;
+  }
+  .link:hover { border-color: var(--muted); transform: translateY(-2px); }
+  .link b { font-weight: 650; letter-spacing: -.01em; }
+  .link span { grid-column: 1; color: var(--muted); font-size: 14.5px; }
+  .link svg { grid-row: 1 / span 2; grid-column: 2; align-self: center; width: 20px; height: 20px; color: var(--muted); }
+  .link small { font-family: var(--mono); font-size: 12px; color: var(--accent); grid-column: 1; }
+
+  /* ---------- Contact ---------- */
+  .contact {
+    background: var(--ink); color: var(--bg); border-radius: 28px; padding: clamp(28px, 5vw, 56px);
+    display: grid; grid-template-columns: 1fr auto; gap: 24px 48px; align-items: center;
+  }
+  .contact h2 { font-size: clamp(28px, 3.6vw, 44px); }
+  .contact p { margin: 12px 0 0; opacity: .7; max-width: 48ch; }
+  .contact .actions .btn { background: transparent; color: inherit; border-color: color-mix(in srgb, var(--bg) 28%, transparent); }
+  .contact .actions .btn.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+  .contact .actions { max-width: 420px; }
+  footer { padding: 28px 0 48px; color: var(--muted); font-size: 14px; }
+  footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; }
+
+  /* ---------- Project sheet ---------- */
+  dialog { border: 0; padding: 0; color: var(--ink); }
+  dialog::backdrop { background: rgba(6, 10, 12, .62); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+  #sheet {
+    width: min(1080px, 100% - 24px); max-width: none; max-height: calc(100dvh - 24px); margin: auto;
+    background: var(--bg); border-radius: 26px; box-shadow: var(--shadow-lift); overflow: hidden;
+  }
+  #sheet[open] { display: flex; flex-direction: column; animation: rise .28s cubic-bezier(.2,.7,.2,1); }
+  @keyframes rise { from { opacity: 0; transform: translateY(18px) scale(.985); } }
+  .sheet-scroll { overflow-y: auto; overscroll-behavior: contain; }
+  .sheet-head {
+    padding: 34px clamp(20px, 4vw, 44px) 28px;
+    background: linear-gradient(140deg, hsl(var(--h) var(--cover-s) var(--cover-l1)), hsl(calc(var(--h) + 35) var(--cover-s) var(--cover-l2)));
+  }
+  .sheet-head h2 { font-size: clamp(28px, 4vw, 42px); margin: 14px 0 12px; padding-right: 48px; }
+  .sheet-head p { margin: 0 0 14px; max-width: 72ch; font-size: 16.5px; text-wrap: pretty; }
+  .sheet-head ul { margin: 0 0 14px; padding-left: 20px; max-width: 72ch; }
+  .sheet-head .note { font-size: 14px; color: var(--muted); border-left: 3px solid var(--accent); padding-left: 12px; }
+  .sheet-head .meta { padding-top: 0; }
+  .sheet-head .chip { background: color-mix(in srgb, var(--surface) 70%, transparent); color: var(--ink); }
+  .sheet-head .actions { margin-top: 20px; }
+  .close {
+    position: absolute; top: 14px; right: 14px; z-index: 3; width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--line);
+    background: var(--surface); display: grid; place-items: center;
+  }
+  .close svg { width: 18px; height: 18px; }
+  .shots { padding: 26px clamp(20px, 4vw, 44px) 36px; display: grid; gap: 28px; }
+  .shots h3 { margin: 0 0 12px; font-size: 13px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); font-weight: 650; }
+  .shots h3 span { opacity: .6; font-weight: 500; margin-left: 6px; }
+  .row { display: grid; gap: 14px; grid-template-columns: repeat(auto-fill, minmax(148px, 1fr)); }
+  .row.land { grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr)); }
+  .shot {
+    all: unset; cursor: zoom-in; display: block; border-radius: 14px; overflow: hidden; background: var(--surface-2);
+    border: 1px solid var(--line); transition: transform .2s, box-shadow .2s;
+  }
+  .shot:hover { transform: translateY(-3px); box-shadow: var(--shadow); }
+  .shot:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  .shot img { width: 100%; height: auto; }
+
+  /* ---------- Image viewer ---------- */
+  #viewer {
+    width: 100vw; height: 100dvh; max-width: none; max-height: none; background: transparent; overflow: hidden;
+  }
+  #viewer[open] { display: grid; grid-template-rows: 1fr auto; place-items: center; }
+  #viewer::backdrop { background: rgba(4, 6, 8, .92); }
+  #viewer figure { margin: 0; min-height: 0; height: 100%; width: 100%; display: grid; place-items: center; padding: 56px 64px 8px; }
+  #viewer img { max-width: 100%; max-height: calc(100dvh - 120px); width: auto; height: auto; border-radius: 12px; box-shadow: 0 30px 80px rgba(0,0,0,.6); image-rendering: auto; }
+  #viewer figcaption { color: #cfd6d8; font-size: 14px; padding: 12px 16px 20px; text-align: center; }
+  #viewer button { position: absolute; width: 46px; height: 46px; border-radius: 50%; border: 1px solid rgba(255,255,255,.18); background: rgba(255,255,255,.08); color: #fff; display: grid; place-items: center; }
+  #viewer button:hover { background: rgba(255,255,255,.18); }
+  #viewer button svg { width: 20px; height: 20px; }
+  #viewer .x { top: 14px; right: 14px; }
+  #viewer .prev { left: 12px; top: 50%; translate: 0 -50%; }
+  #viewer .next { right: 12px; top: 50%; translate: 0 -50%; }
+
+  @media (max-width: 900px) {
+    .hero { padding-top: 44px; }
+    .hero .wrap { grid-template-columns: 1fr; gap: 44px; }
+    .stage { margin-right: -20px; margin-left: 6%; }
+    .contact { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 620px) {
+    .nav a { display: none; }
+    .stats { grid-template-columns: repeat(2, auto); gap: 18px 36px; }
+    .filters { margin-left: 0; width: 100%; overflow-x: auto; }
+    .filters button { flex: 1; }
+    #sheet { width: 100%; max-height: 100dvh; height: 100dvh; border-radius: 0; }
+    #viewer figure { padding: 60px 8px 4px; }
+    #viewer .prev, #viewer .next { top: auto; bottom: 10px; translate: none; }
+    .row { grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    html { scroll-behavior: auto; }
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top"><i>A</i>Avaz Shamsidinzoda</a>
+    <nav class="nav" aria-label="Sections">
+      <a href="#work">Work</a>
+      <a href="#open-source">Open source</a>
+      <a href="#contact">Contact</a>
+      <button class="icon-btn" id="theme" type="button" aria-label="Switch colour theme">
+        <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <div class="hero">
+    <div class="wrap">
+      <div>
+        <span class="eyebrow">Flutter Engineer · AI-assisted development</span>
+        <h1>Avaz Shamsidinzoda</h1>
+        <p class="lede">I build <strong>POS and CRM systems, marketplaces and delivery apps</strong> with Flutter — one codebase shipped to Android, iOS, web, Windows, macOS and Linux. For the last four years I was the main developer of the Flutter apps at Avera Inc. Remote, UTC+5.</p>
+        <div class="actions">
+          <a class="btn primary" href="#work">See the work
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12l7 7 7-7"/></svg></a>
+          <a class="btn" href="https://github.com/sb-dor" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a11.5 11.5 0 0 0-3.6 22.4c.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.800 1.300 3.400 1 .1-.8.4-1.300.800-1.600-2.600-.300-5.300-1.300-5.300-5.700 0-1.300.5-2.300 1.200-3.100-.1-.300-.5-1.500.1-3.100 0 0 1-.300 3.200 1.200a11 11 0 0 1 5.800 0c2.200-1.500 3.200-1.200 3.200-1.200.6 1.600.2 2.800.1 3.100.800.800 1.200 1.800 1.200 3.100 0 4.400-2.700 5.400-5.300 5.700.4.400.800 1.100.800 2.200v3.300c0 .300.2.700.800.600A11.500 11.500 0 0 0 12 .5z"/></svg>GitHub</a>
+          <a class="btn" href="https://www.linkedin.com/in/avaz-shamsidinzoda-4a0a76288/" target="_blank" rel="noopener">LinkedIn</a>
+          <a class="btn" href="mailto:avaz.shams.2002@gmail.com">Email</a>
+        </div>
+        <dl class="stats">
+          <div><dt>years of commercial Flutter</dt><dd>5</dd></div>
+          <div><dt>projects on this page</dt><dd id="stat-projects">12</dd></div>
+          <div><dt>platforms shipped</dt><dd>6</dd></div>
+          <div><dt>TajMix downloads</dt><dd>10k+</dd></div>
+        </dl>
+      </div>
+      <div class="stage" aria-hidden="true">
+        <div class="window"><img src="thumbs/avera_pos_cloud/desktop/macos/macos_1.jpg" alt="" width="1100" height="619"></div>
+        <div class="phone"><img src="thumbs/avera_pos_cloud/mobile/ios/ios_1.jpg" alt="" width="440" height="957"></div>
+      </div>
+    </div>
+  </div>
+
+  <section id="work">
+    <div class="wrap">
+      <div class="head">
+        <div>
+          <h2>Selected work</h2>
+          <p>Open a project for the full story and every screenshot, grouped by platform.</p>
+        </div>
+        <div class="filters" role="group" aria-label="Filter projects" id="filters"></div>
+      </div>
+      <div class="grid" id="grid"></div>
+    </div>
+  </section>
+
+  <section id="open-source">
+    <div class="wrap">
+      <div class="head">
+        <div>
+          <h2>Open source &amp; more</h2>
+          <p>Packages I maintain and things I share outside client work.</p>
+        </div>
+      </div>
+      <div class="links">
+        <a class="link" href="https://github.com/sb-dor/frustbite" target="_blank" rel="noopener">
+          <b>Frustbite</b>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg>
+          <span>Open-source Flutter audio package with a Rust core.</span>
+          <small>github.com/sb-dor/frustbite</small>
+        </a>
+        <a class="link" href="https://pub.dev/packages/certificate_pinning_httpclient_plus" target="_blank" rel="noopener">
+          <b>certificate_pinning_httpclient_plus</b>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg>
+          <span>Certificate pinning for Dart and Flutter HTTP clients.</span>
+          <small>pub.dev</small>
+        </a>
+        <a class="link" href="https://www.youtube.com/@flutterguides" target="_blank" rel="noopener">
+          <b>Flutter guides on YouTube</b>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg>
+          <span>Video walkthroughs about building with Flutter.</span>
+          <small>youtube.com/@flutterguides</small>
+        </a>
+        <a class="link" href="https://play.google.com/store/apps/developer?id=bdaynabday" target="_blank" rel="noopener">
+          <b>Google Play developer page</b>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg>
+          <span>My own published apps.</span>
+          <small>play.google.com</small>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap">
+      <div class="contact">
+        <div>
+          <h2>Let’s talk about your product.</h2>
+          <p>I work remotely in UTC+5, which overlaps well with European working hours. English and Russian.</p>
+        </div>
+        <div class="actions">
+          <a class="btn primary" href="mailto:avaz.shams.2002@gmail.com">avaz.shams.2002@gmail.com</a>
+          <a class="btn" href="https://www.linkedin.com/in/avaz-shamsidinzoda-4a0a76288/" target="_blank" rel="noopener">LinkedIn</a>
+          <a class="btn" href="https://github.com/sb-dor" target="_blank" rel="noopener">GitHub</a>
+          <a class="btn" href="https://www.youtube.com/@flutterguides" target="_blank" rel="noopener">YouTube</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="year">2026</span> Avaz Shamsidinzoda</span>
+    <a href="https://github.com/sb-dor/About-Projects" target="_blank" rel="noopener">Source of this page on GitHub</a>
+  </div>
+</footer>
+
+<dialog id="sheet" aria-labelledby="sheet-title">
+  <button class="close" type="button" data-close aria-label="Close project">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
+  </button>
+  <div class="sheet-scroll" id="sheet-body"></div>
+</dialog>
+
+<dialog id="viewer" aria-label="Screenshot viewer">
+  <figure><img id="viewer-img" alt=""></figure>
+  <figcaption id="viewer-cap"></figcaption>
+  <button class="x" type="button" data-close aria-label="Close screenshot">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
+  </button>
+  <button class="prev" type="button" aria-label="Previous screenshot">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>
+  </button>
+  <button class="next" type="button" aria-label="Next screenshot">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>
+  </button>
+</dialog>
+
+<script>
+/* ---------------------------------------------------------------
+   Project data. To add a project, append an object to PROJECTS.
+   Screenshot paths are relative to assets/. Thumbnails for .png/.jpg
+   live at the same path under thumbs/ with a .jpg extension.
+---------------------------------------------------------------- */
+const seq = (dir, prefix, n, ext, pad = 0) =>
+  Array.from({ length: n }, (_, i) => `${dir}/${prefix}${String(i + 1).padStart(pad, '0')}.${ext}`);
+const sim = (dir, date, times) =>
+  times.map(t => `${dir}/Simulator Screenshot - iPhone 16 - ${date} at ${t}.png`);
+const files = (dir, names) => names.map(n => `${dir}/${n}`);
+
+const PLAY = 'Google Play', APPSTORE = 'App Store';
+
+const PROJECTS = [
+  {
+    id: 'avera-pos-cloud', title: 'Avera POS Cloud', kind: 'released', hue: 168,
+    tagline: 'Sales, inventory and reporting for shops — on every device a business owns.',
+    stack: ['Flutter', 'Nuxt', 'TypeScript'],
+    platforms: ['Web', 'Windows', 'macOS', 'Android', 'iOS'],
+    text: [
+      'Avera POS Cloud is the replacement for Avera POS Mobile. It gives businesses full control over their sales, inventory and reporting from any device, so store owners and staff can work behind a desktop, on a tablet or on the move.',
+      'The web experience is a separate app built with Nuxt and TypeScript, giving businesses a dedicated, fast interface in the browser.'
+    ],
+    links: [[PLAY, 'https://play.google.com/store/apps/details?id=tj.avera.web'], [APPSTORE, 'https://apps.apple.com/tj/app/avera-pos-cloud/id6757835809']],
+    cover: { wide: 'avera_pos_cloud/desktop/macos/macos_1.png', phone: 'avera_pos_cloud/mobile/ios/ios_1.png' },
+    groups: [
+      ['Web', seq('avera_pos_cloud/web', 'web_', 3, 'png')],
+      ['Windows', seq('avera_pos_cloud/desktop/windows', 'windows_', 3, 'png')],
+      ['macOS', seq('avera_pos_cloud/desktop/macos', 'macos_', 3, 'png')],
+      ['Android', seq('avera_pos_cloud/mobile/android', 'android_', 3, 'png')],
+      ['iOS', seq('avera_pos_cloud/mobile/ios', 'ios_', 3, 'png')]
+    ]
+  },
+  {
+    id: 'avera-construction', title: 'Avera Сохтмон', subtitle: 'Avera Construction', kind: 'released', hue: 28,
+    tagline: 'A CRM for construction companies, from planning to handover.',
+    stack: ['Flutter'],
+    platforms: ['Web', 'Windows', 'macOS', 'Linux', 'Android', 'iOS'],
+    text: [
+      'Avera Сохтмон is a CRM built specifically for construction businesses. It covers project tracking with budgets and completion progress, blueprints and unit types, buildings and construction stages, clients and a sales pipeline, contracts and document templates, and a full cash desk for payments, transfers and withdrawals.',
+      'It runs on six platforms from one codebase, so a company can manage its work from any device.'
+    ],
+    links: [[PLAY, 'https://play.google.com/store/apps/details?id=tj.avera.sokhtmon']],
+    cover: { wide: 'avera_construction/desktop/macos/macos_1.png', phone: 'avera_construction/mobile/ios/ios_1.png' },
+    groups: [
+      ['Web', seq('avera_construction/web', 'web_', 2, 'png')],
+      ['Windows', seq('avera_construction/desktop/windows', 'windows_', 2, 'png')],
+      ['macOS', seq('avera_construction/desktop/macos', 'macos_', 2, 'png')],
+      ['Linux', seq('avera_construction/desktop/linux', 'linux_', 2, 'png')],
+      ['Android', seq('avera_construction/mobile/android', 'android_', 2, 'png')],
+      ['iOS', seq('avera_construction/mobile/ios', 'ios_', 3, 'png')]
+    ]
+  },
+  {
+    id: 'avera-hotel', title: 'Avera Hotel CRM', kind: 'released', hue: 222,
+    tagline: 'A complete hotel reception terminal on a phone or tablet.',
+    stack: ['Flutter'],
+    platforms: ['Android', 'Tablet'],
+    text: [
+      'Avera Hotel CRM turns a phone or tablet into a reception terminal for independent hotels and small chains. It connects directly to the hotel’s Avera server, keeping reservations, check-ins, payments and room availability in sync with the front desk in real time.',
+      'Staff can manage the full guest stay, scan passports and visas with OCR, use visual room and rate calendars, receive bookings through the Beds24 Channel Manager, run cash desk shifts and multicurrency payments, and monitor daily operations from anywhere. Role-based access and multi-property support keep every hotel’s data separate.'
+    ],
+    links: [[PLAY, 'https://play.google.com/store/apps/details?id=tj.avera.hotel']],
+    cover: { plain: true, phones: seq('avera_hotel', 'screenshot_', 3, 'webp', 2) },
+    groups: [
+      ['Android', seq('avera_hotel', 'screenshot_', 6, 'webp', 2)],
+      ['Tablet', seq('avera_hotel', 'screenshot_', 12, 'webp', 2).slice(6)]
+    ]
+  },
+  {
+    id: 'avera-pos-reports', title: 'Avera POS Reports', kind: 'released', hue: 150,
+    tagline: 'Offline-first business reports for owners and managers.',
+    stack: ['Flutter'],
+    platforms: ['Android', 'Tablet'],
+    text: [
+      'Avera POS Reports is an offline-first companion app for owners and managers using Avera POS. It keeps essential business data close at hand: sales and revenue reports for custom periods, period-over-period comparisons, inventory levels and stock movement, staff and shift performance, and a dashboard of the most important figures.',
+      'Reports stay available without an internet connection and synchronise with the Avera POS server when the device comes back online.'
+    ],
+    links: [[PLAY, 'https://play.google.com/store/apps/details?id=tj.avera.reports']],
+    cover: { plain: true, phones: seq('avera_pos_reports', 'screenshot_', 3, 'webp', 2) },
+    groups: [
+      ['Android', seq('avera_pos_reports', 'screenshot_', 8, 'webp', 2)],
+      ['Tablet', seq('avera_pos_reports', 'tablet_', 8, 'webp', 2)]
+    ]
+  },
+  {
+    id: 'tajmix', title: 'TajMix', kind: 'released', hue: 205,
+    tagline: 'A car marketplace with comparisons and fair price evaluation.',
+    stack: ['Flutter', 'Laravel'],
+    platforms: ['Android', 'iOS'],
+    text: [
+      'TajMix makes buying a car straightforward: powerful search filters, side-by-side car comparisons and fair price evaluations help people find the right vehicle and make an informed decision.'
+    ],
+    note: 'Test images are used in these screenshots, because the real listings contain photos of actual cars and licence plates.',
+    links: [[PLAY, 'https://play.google.com/store/apps/details?id=tj.avera.tajmix'], [APPSTORE, 'https://apps.apple.com/ru/app/tajmix/id6748384879']],
+    groups: [['iOS', sim('drom.tj', '2025-03-23', ['09.41.13', '09.41.46', '09.42.24', '09.42.35', '09.44.22', '09.44.37', '09.44.57', '09.45.08', '09.45.32', '09.45.53', '09.46.22', '09.46.27', '10.13.30', '09.49.15', '09.49.46', '09.49.56', '09.50.31', '09.50.49'])]]
+  },
+  {
+    id: 'pizzahouse', title: 'PizzaHouse.tj', kind: 'released', hue: 8,
+    tagline: 'Pizza ordering and delivery with a full menu in your pocket.',
+    stack: ['Flutter', 'Laravel'],
+    platforms: ['Android', 'iOS'],
+    text: [
+      'PizzaHouse.tj is an ordering app for a pizza chain: a friendly interface, an extensive menu and a short path from craving to checkout.'
+    ],
+    links: [[PLAY, 'https://play.google.com/store/apps/details?id=tj.avera.pizzahouse'], [APPSTORE, 'https://apps.apple.com/tj/app/pizzahouse-tj/id6447666135']],
+    groups: [['Android', files('pizza_house', ['05-50-46-144', '05-51-00-096', '05-51-10-929', '05-51-20-893', '05-51-36-786', '05-51-39-672', '05-51-55-260', '05-52-26-656', '05-52-33-558'].map(t => `Screenshot_2024-04-30-${t}_tj.avera.pizzahouse.jpg`))]]
+  },
+  {
+    id: 'avera-pos-mobile', title: 'Avera POS Mobile', kind: 'released', hue: 262,
+    tagline: 'A mobile point of sale for stores and warehouses.',
+    stack: ['Flutter', 'Laravel'],
+    platforms: ['Android', 'iOS'],
+    text: [
+      'Avera Mobile POS is built for businesses of every size, from small boutiques to retail chains. It covers store and warehouse operations in one app, and includes an admin application written in Laravel. Avera POS Cloud later replaced it.'
+    ],
+    features: ['Sales management', 'Inventory control', 'Reporting', 'Multi-store support'],
+    links: [[PLAY, 'https://play.google.com/store/apps/details?id=tj.avera.posmobile'], [APPSTORE, 'https://apps.apple.com/tj/app/avera-pos/id6494738399']],
+    groups: [['Android', files('avera_pos_mobile', ['Screenshot_2024-04-30-05-22-08-673_tj.avera.posmobile.jpg', 'photo_2024-04-30_05-44-07.jpg', 'photo_2024-04-30_05-44-03.jpg', 'Screenshot_2024-04-30-05-22-34-571_tj.avera.posmobile.jpg', 'Screenshot_2024-04-30-05-22-40-001_tj.avera.posmobile.jpg', 'Screenshot_2024-04-30-05-22-48-553_tj.avera.posmobile.jpg', 'Screenshot_2024-04-30-05-23-51-749_tj.avera.posmobile.jpg', 'Screenshot_2024-04-30-05-23-57-118_tj.avera.posmobile.jpg'])]]
+  },
+  {
+    id: 'zudras', title: 'Zudras', kind: 'released', badge: 'Contributor', hue: 96,
+    tagline: 'Grocery ordering with scheduled delivery and promotions.',
+    stack: ['Flutter'],
+    platforms: ['Android', 'iOS'],
+    text: [
+      'I took part in the development of this grocery ordering app. Customers browse a wide range of products, personalise their orders, pick a convenient delivery time and save with promotions and discounts.'
+    ],
+    links: [[PLAY, 'https://play.google.com/store/apps/details?id=tj.avera.estore'], [APPSTORE, 'https://apps.apple.com/tj/app/zudras-tj/id6446891667']],
+    groups: [['Android', seq('zudras.tj', 'zudras', 7, 'jpg')]]
+  },
+  {
+    id: 'komnata', title: 'Komnata', kind: 'lab', badge: 'Not released yet', hue: 318,
+    tagline: 'Find and list apartments for rent.',
+    stack: ['Flutter', 'Laravel'],
+    platforms: ['iOS', 'Android'],
+    text: [
+      'Komnata changes the way people find and list apartments: an intuitive interface and a broad choice of properties make looking for the next home simple.'
+    ],
+    links: [],
+    groups: [['iOS', sim('komnata', '2025-11-30', ['12.25.51', '12.25.56', '12.19.12', '12.19.31', '12.20.15', '12.26.07', '12.27.30', '12.27.41'])]]
+  },
+  {
+    id: 'ftube', title: 'FTube', kind: 'lab', badge: 'Personal project', hue: 350,
+    tagline: 'Watch videos, download them and extract the audio.',
+    stack: ['Flutter'],
+    platforms: ['Android'],
+    text: [
+      'FTube is my own Flutter application for watching and downloading videos and extracting audio from them.'
+    ],
+    features: ['Video and audio downloads in a few taps', 'Audio extraction to MP3', 'A choice of video resolutions', 'Customisable download location and quality', 'A clean, simple interface'],
+    links: [['Source on GitHub', 'https://github.com/sb-dor/FTube'], ['Releases', 'https://github.com/sb-dor/FTube/releases']],
+    groups: [['Android', files('ftube', ['114456', '114547', '114712', '114652', '114808', '114848', '114951'].map(t => `Screenshot_20240317_${t}.png`))]]
+  },
+  {
+    id: 'ecommerce-app', title: 'Ecommerce App', kind: 'lab', badge: 'Prototype', hue: 42,
+    tagline: 'A storefront prototype: browse, search, pay and track orders.',
+    stack: ['Flutter', 'Laravel'],
+    platforms: ['iOS', 'Android'],
+    text: [
+      'A shopping app prototype with a clean interface: detailed product pages, reviews, secure payments, personalised recommendations, real-time order tracking and notifications about deals. It is a draft intended as the base for real, fully functional ecommerce applications.'
+    ],
+    links: [],
+    groups: [['iOS', sim('ecommerce_app', '2025-03-23', ['13.25.31', '13.25.52', '13.26.06', '13.26.15', '13.26.21', '13.26.32', '13.26.53', '13.27.04', '13.27.07', '13.27.20', '13.27.25', '13.27.31', '13.28.09', '13.28.52', '13.29.07', '13.29.48', '13.29.54', '13.30.09', '13.30.17', '13.30.21', '13.30.36'])]]
+  },
+  {
+    id: 'ecommerce-admin', title: 'Ecommerce Admin App', kind: 'lab', badge: 'Prototype', hue: 190,
+    tagline: 'The back office for the Ecommerce App.',
+    stack: ['Flutter', 'Laravel'],
+    platforms: ['iOS', 'Android'],
+    text: [
+      'A prototype admin tool for the Ecommerce App: product listings, order tracking and customer information, with real-time inventory updates, customisable product pages and sales analytics. Bulk product upload from Excel files saves time on manual entry.'
+    ],
+    links: [],
+    groups: [['iOS', sim('ecommerce_admin', '2025-03-23', ['13.19.34', '13.20.07', '13.19.20', '13.20.10', '13.18.07', '13.17.04', '13.17.32', '13.16.37', '13.16.31', '13.19.30', '13.20.35', '13.21.09', '13.21.15', '13.21.25', '13.21.30', '13.21.42', '13.24.56'])]]
+  }
+];
+
+/* ---------- helpers ---------- */
+const $ = (s, r = document) => r.querySelector(s);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const full = p => encodeURI('assets/' + p);
+const thumb = p => /\.webp$/.test(p) ? full(p) : encodeURI('thumbs/' + p.replace(/\.\w+$/, '.jpg'));
+const WIDE = new Set(['Web', 'Windows', 'macOS', 'Linux', 'Tablet']);
+const STATUS = { released: 'Released' };
+const arrow = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg>';
+
+/* ---------- cards ---------- */
+function coverHTML(p) {
+  const c = p.cover || {};
+  if (c.wide) {
+    return `<div class="cover wide" style="--h:${p.hue}">
+      <div class="window"><img src="${thumb(c.wide)}" alt="" loading="lazy"></div>
+      <div class="phone"><img src="${thumb(c.phone)}" alt="" loading="lazy"></div></div>`;
+  }
+  const phones = c.phones || p.groups[0][1].slice(0, 3);
+  return `<div class="cover${c.plain ? ' plain' : ''}" style="--h:${p.hue}">${phones.map(s =>
+    `<div class="phone"><img src="${thumb(s)}" alt="" loading="lazy"></div>`).join('')}</div>`;
+}
+
+function cardHTML(p) {
+  const badge = p.badge || STATUS[p.kind];
+  return `<article class="card" data-kind="${p.kind}" data-id="${p.id}">
+    ${badge ? `<span class="status">${esc(badge)}</span>` : ''}
+    ${coverHTML(p)}
+    <div class="body">
+      <h3><button type="button" data-open="${p.id}">${esc(p.title)}</button></h3>
+      <p class="tagline">${esc(p.tagline)}</p>
+      <div class="meta">
+        ${p.stack.map(s => `<span class="chip stack">${esc(s)}</span>`).join('')}
+        ${p.platforms.filter(x => x !== 'Tablet').map(s => `<span class="chip">${esc(s)}</span>`).join('')}
+      </div>
+    </div>
+  </article>`;
+}
+
+const grid = $('#grid');
+grid.innerHTML = PROJECTS.map(cardHTML).join('');
+$('#stat-projects').textContent = PROJECTS.length;
+$('#year').textContent = new Date().getFullYear();
+
+/* ---------- filters ---------- */
+const FILTERS = [
+  ['all', 'All', () => true],
+  ['released', 'Released', p => p.kind === 'released'],
+  ['lab', 'Prototypes & personal', p => p.kind === 'lab']
+];
+const filters = $('#filters');
+filters.innerHTML = FILTERS.map(([key, label, fn], i) =>
+  `<button type="button" data-filter="${key}" aria-pressed="${i === 0}">${label}<sup>${PROJECTS.filter(fn).length}</sup></button>`).join('');
+filters.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  const fn = FILTERS.find(f => f[0] === b.dataset.filter)[2];
+  filters.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b));
+  PROJECTS.forEach(p => { $(`.card[data-id="${p.id}"]`).hidden = !fn(p); });
+});
+
+/* ---------- project sheet ---------- */
+const sheet = $('#sheet'), sheetBody = $('#sheet-body');
+let shots = [];   // flat list of {src, label} for the open project
+
+function openProject(id, push = true) {
+  const p = PROJECTS.find(x => x.id === id); if (!p) return;
+  shots = [];
+  const groups = p.groups.map(([name, list]) => {
+    const land = WIDE.has(name);
+    const items = list.map((src, i) => {
+      const n = shots.push({ src, label: `${p.title} — ${name} ${i + 1} of ${list.length}` }) - 1;
+      return `<button class="shot" type="button" data-shot="${n}" aria-label="Open ${esc(name)} screenshot ${i + 1}">
+        <img src="${thumb(src)}" alt="${esc(p.title)} on ${esc(name)}, screenshot ${i + 1}" loading="lazy"></button>`;
+    }).join('');
+    return `<div><h3>${esc(name)}<span>${list.length}</span></h3><div class="row${land ? ' land' : ''}">${items}</div></div>`;
+  }).join('');
+
+  sheetBody.innerHTML = `
+    <div class="sheet-head" style="--h:${p.hue}">
+      <div class="meta">
+        ${(p.badge || STATUS[p.kind]) ? `<span class="chip">${esc(p.badge || STATUS[p.kind])}</span>` : ''}
+        ${p.stack.map(s => `<span class="chip">${esc(s)}</span>`).join('')}
+      </div>
+      <h2 id="sheet-title">${esc(p.title)}${p.subtitle ? ` <span style="opacity:.55;font-weight:500">· ${esc(p.subtitle)}</span>` : ''}</h2>
+      ${p.text.map(t => `<p>${esc(t)}</p>`).join('')}
+      ${p.features ? `<ul>${p.features.map(f => `<li>${esc(f)}</li>`).join('')}</ul>` : ''}
+      ${p.note ? `<p class="note">${esc(p.note)}</p>` : ''}
+      <div class="meta">${p.platforms.map(s => `<span class="chip">${esc(s)}</span>`).join('')}</div>
+      ${p.links.length ? `<div class="actions">${p.links.map(([label, url], i) =>
+        `<a class="btn sm${i === 0 ? ' primary' : ''}" href="${esc(url)}" target="_blank" rel="noopener">${esc(label)}${arrow}</a>`).join('')}</div>` : ''}
+    </div>
+    <div class="shots">${groups}</div>`;
+  if (!sheet.open) sheet.showModal();
+  sheetBody.scrollTop = 0;
+  if (push && location.hash !== '#' + id) history.pushState(null, '', '#' + id);
+}
+
+function closeProject() {
+  if (sheet.open) sheet.close();
+}
+sheet.addEventListener('close', () => {
+  if (PROJECTS.some(p => '#' + p.id === location.hash)) history.pushState(null, '', location.pathname + location.search);
+});
+
+grid.addEventListener('click', e => {
+  const b = e.target.closest('[data-open]'); if (b) openProject(b.dataset.open);
+});
+sheetBody.addEventListener('click', e => {
+  const b = e.target.closest('[data-shot]'); if (b) openViewer(+b.dataset.shot);
+});
+
+function route() {
+  const id = decodeURIComponent(location.hash.slice(1));
+  if (PROJECTS.some(p => p.id === id)) openProject(id, false);
+  else { if (viewer.open) viewer.close(); closeProject(); }
+}
+window.addEventListener('popstate', route);
+
+/* ---------- screenshot viewer ---------- */
+const viewer = $('#viewer'), vImg = $('#viewer-img'), vCap = $('#viewer-cap');
+let at = 0;
+function show(i) {
+  at = (i + shots.length) % shots.length;
+  vImg.src = full(shots[at].src);
+  vImg.alt = shots[at].label;
+  vCap.textContent = shots[at].label;
+  const next = shots[(at + 1) % shots.length];
+  if (next) new Image().src = full(next.src);   // warm the next one
+}
+function openViewer(i) { show(i); if (!viewer.open) viewer.showModal(); }
+$('.prev', viewer).addEventListener('click', () => show(at - 1));
+$('.next', viewer).addEventListener('click', () => show(at + 1));
+viewer.addEventListener('keydown', e => {
+  if (e.key === 'ArrowLeft') show(at - 1);
+  if (e.key === 'ArrowRight') show(at + 1);
+});
+let touchX = null;
+viewer.addEventListener('touchstart', e => { touchX = e.touches[0].clientX; }, { passive: true });
+viewer.addEventListener('touchend', e => {
+  if (touchX === null) return;
+  const dx = e.changedTouches[0].clientX - touchX; touchX = null;
+  if (Math.abs(dx) > 50) show(at + (dx < 0 ? 1 : -1));
+});
+
+/* close buttons and click on the backdrop */
+document.querySelectorAll('dialog').forEach(d => {
+  d.addEventListener('click', e => {
+    if (e.target.closest('[data-close]')) return d.close();
+    if (e.target === d || e.target.tagName === 'FIGURE') d.close();
+  });
+});
+
+/* ---------- theme ---------- */
+$('#theme').addEventListener('click', () => {
+  const root = document.documentElement;
+  const dark = root.dataset.theme ? root.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+  root.dataset.theme = dark ? 'light' : 'dark';
+  try { localStorage.setItem('theme', root.dataset.theme); } catch (e) {}
+});
+
+route();
+</script>
+</body>
+</html>
